@@ -2,6 +2,8 @@
 
 These were written and approved by the OPTYO team. Fill in the [brackets] only. No em dashes, no arrows.
 
+Every template opens with "Hi". Swap in the sender's greeting from `senders.md` (Colin uses "Hey"), and add the sender's signature under the sign-off.
+
 Contents: 1 Confirmation, 2 Move-up, 3 Case study, 4 Day-before, 5 Day-of, 6 Booker's DM, 7 Reschedule reply.
 
 ---

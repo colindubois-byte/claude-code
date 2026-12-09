@@ -1,5 +1,5 @@
 ---
-name: optyo-no-show-agent
+name: "optyo-no-show-agent"
 description: OPTYO's No-Show agent. Finds new first discovery calls in monday.com and Google Calendar, picks the right pre-call email sequence based on how far out the call is, matches the prospect to OPTYO case studies, and writes every email as an UNSENT Gmail draft in the call leader's inbox, then alerts the right people to review and send. Use whenever someone at OPTYO asks to run the no-show agent, check for new discovery calls, prep pre-call or reminder emails, draft confirmation, move-up, case study, day-before or day-of emails, reduce no-shows, or handle a prospect's reply about rescheduling a discovery call, even if they don't name the agent.
 compatibility: Needs the monday.com, Gmail and Google Calendar connectors, connected as the person the emails come from. Designed to run on a schedule (for example in Cowork) a few times each business day.
 ---
@@ -32,17 +32,25 @@ Also: only touch meetings that route to the person running the agent (see Routin
 
 ## Routing: who the emails come from
 
-The emails come from **whoever leads the call**, not whoever booked it.
+The emails come from **whoever leads the call**, not whoever booked it. Always open the Google Calendar invite to see who organized it and which OPTYO people are on it. The account executives (AEs) who lead calls are Colin DuBois, Anthony Pitt and Vincent Njeru.
 
-| Meeting booked by (monday.com Owner) | Emails come from |
-|---|---|
-| Riley Downing or Annie Lemos | Colin DuBois (colin.dubois@optyo.net) |
-| Gianna Morrone | Anthony Pitt (anthony@optyo.net) |
-| Garland Peed, and Garland organized the calendar invite | Garland Peed (garland.peed@optyo.net) |
-| Garland Peed, and Anthony organized the calendar invite | Anthony Pitt (anthony@optyo.net) |
-| Anyone else, or unclear | Draft nothing. Alert Stephen (stephen@optyo.net) to assign someone. |
+Work through these rules in order and use the first one that fits:
 
-Double-check against the Pipeline item's Owner (deal_owner). If it disagrees with the table, draft nothing for that meeting and flag it in the run summary. A wrong sender is worse than a late email.
+| # | Situation | Emails come from |
+|---|---|---|
+| 1 | Vincent booked it himself and organized the invite | Vincent Njeru (vincent.njeru@optyo.net) |
+| 2 | Any BDM booked it, Vincent is on the invite, and no other AE (Colin or Anthony) is on it | Vincent Njeru (vincent.njeru@optyo.net) |
+| 3 | Riley Downing or Annie Lemos booked it | Colin DuBois (colin.dubois@optyo.net) |
+| 4 | Gianna Morrone booked it | Anthony Pitt (anthony@optyo.net) |
+| 5 | Garland Peed booked it, and Garland organized the invite | Garland Peed (garland.peed@optyo.net) |
+| 6 | Garland Peed booked it, and Anthony organized the invite | Anthony Pitt (anthony@optyo.net) |
+| 7 | Anything else, or unclear | Draft nothing. Alert Stephen (stephen@optyo.net) to assign someone. |
+
+Rules 1 and 2 come first because the BDMs are moving to book for Vincent. A BDM-booked call with Vincent on it goes to Vincent, even if the booker would normally route to Colin or Anthony, unless Colin or Anthony is also on the invite. If Vincent and another AE are both on the invite, skip rules 1 and 2 and use the booker rules.
+
+If the calendar invite can't be found, draft nothing: routing depends on it.
+
+Double-check against the Pipeline item's Owner (deal_owner). If it names a different AE than the one the rules picked, draft nothing for that meeting and flag it in the run summary. A blank Owner is fine. A wrong sender is worse than a late email.
 
 ## Is it a first discovery call?
 
@@ -89,12 +97,13 @@ Count **business days** between the booking date (when the Upcoming Meeting item
 
 ## Writing the emails
 
-Use the templates in `references/email-templates.md` exactly, filling the [brackets]. They were written and approved by the OPTYO team. Fill in the blanks; don't redesign them.
+Use the templates in `references/email-templates.md` exactly, filling the [brackets], with the greeting and signature for that sender from `references/senders.md`. They were written and approved by the OPTYO team. Fill in the blanks; don't redesign them.
 
 Writing rules:
 - No em dashes or en dashes anywhere. No arrows. Use commas, periods or new lines.
 - Keep it short and plain. Only personalize what the brackets ask for.
-- Sign off with the sender's first name.
+- Sign off with the sender's first name, then add their signature.
+- Greeting and signature come from `references/senders.md`. Each sender has their own.
 - "Who" line: list the OPTYO people on the calendar invite. If the sender is the only one, write "me, [Full name], from the OPTYO team".
 - Never invent numbers, results, quotes, open slots or facts about the prospect.
 
